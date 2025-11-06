@@ -1,0 +1,150 @@
+@model TimezoneDemo.Models.TimeInfoViewModel
+@{
+    ViewData["Title"] = "Current Time Information";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .time-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .time-display .time {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .time-display .date {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .refresh-btn {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🕐 Server Time Information</h1>
+        
+        <div class="time-display">
+            <div class="time">@Model.CurrentDateTime.ToString("HH:mm:ss")</div>
+            <div class="date">@Model.CurrentDateTime.ToString("dddd, MMMM dd, yyyy")</div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Full Date & Time</div>
+                <div class="info-value">@Model.FormattedDateTime</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Configured Time Zone</div>
+                <div class="info-value">@Model.TimeZoneAbbreviation</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Host Machine</div>
+                <div class="info-value">@Model.MachineName</div>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="/" class="refresh-btn">↻ Refresh</a>
+        </div>
+
+        <div class="footer">
+            Request processed at: @Model.RequestTime.ToString("yyyy-MM-dd HH:mm:ss") UTC
+        </div>
+    </div>
+</body>
+</html>
